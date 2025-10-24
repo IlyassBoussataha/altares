@@ -1,0 +1,77 @@
+version: "3.7"
+services:
+  discovery-service:
+    image: docker.io/library/discovery-service:latest
+    ports:
+      - "8761:8761"
+    networks:
+      - service-discovery-network
+    healthcheck:
+      test: curl --fail http://localhost:8761 || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  auth-service:
+    image: docker.io/library/auth-service:latest
+    ports:
+      - "8083:8083"
+    environment:
+      - EUREKA_SERVER=http://discovery-service:8761/eureka
+    networks:
+      - service-discovery-network
+    depends_on:
+      discovery-service:
+        condition: service_healthy
+    links:
+      - discovery-service
+  reservation-service:
+    image: docker.io/library/reservation-service:latest
+    ports:
+      - "8081"
+    environment:
+      - EUREKA_SERVER=http://discovery-service:8761/eureka
+    networks:
+      - service-discovery-network
+    depends_on:
+      discovery-service:
+        condition: service_healthy
+    links:
+      - discovery-service
+      - auth-service
+  restaurant-service:
+    image: docker.io/library/restaurant-service:latest
+    ports:
+      - "8082"
+    environment:
+      - EUREKA_SERVER=http://discovery-service:8761/eureka
+    networks:
+      - service-discovery-network
+    depends_on:
+      discovery-service:
+        condition: service_healthy
+    links:
+      - discovery-service
+      - auth-service
+      - reservation-service
+  gateway-service:
+    image: docker.io/library/gateway-service:latest
+    ports:
+      - "8080:8080"
+    environment:
+      - EUREKA_SERVER=http://discovery-service:8761/eureka
+    networks:
+      - service-discovery-network
+    depends_on:
+      discovery-service:
+        condition: service_healthy
+    links:
+      - discovery-service
+      - auth-service
+      - reservation-service
+      - restaurant-service
+
+networks:
+  service-discovery-network:
+    name: service-discovery-network
+    attachable: true
+    driver: bridge

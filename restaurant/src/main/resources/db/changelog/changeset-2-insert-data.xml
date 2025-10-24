@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="10" author="Ilyass_bou">
+        <!-- 10 restaurants -->
+        <insert tableName="restaurants">
+            <column name="code" valueNumeric="1001"/>
+            <column name="name" value="Le Gourmet"/>
+            <column name="address" value="1 Rue de Paris"/>
+        </insert>
+        <insert tableName="restaurants">
+            <column name="code" valueNumeric="1002"/>
+            <column name="name" value="Blue Fork"/>
+            <column name="address" value="456 Side Ave"/>
+        </insert>
+        <insert tableName="restaurants">
+            <column name="code" valueNumeric="1003"/>
+            <column name="name" value="Chez Marie"/>
+            <column name="address" value="12 Avenue des Fleurs"/>
+        </insert>
+        <insert tableName="restaurants">
+            <column name="code" valueNumeric="1004"/>
+            <column name="name" value="Pizza Palace"/>
+            <column name="address" value="78 Boulevard Central"/>
+        </insert>
+        <insert tableName="restaurants">
+            <column name="code" valueNumeric="1005"/>
+            <column name="name" value="Sushi Zen"/>
+            <column name="address" value="23 Rue du Soleil"/>
+        </insert>
+        <insert tableName="restaurants">
+            <column name="code" valueNumeric="1006"/>
+            <column name="name" value="Bistro 21"/>
+            <column name="address" value="21 Place Verte"/>
+        </insert>
+        <insert tableName="restaurants">
+            <column name="code" valueNumeric="1007"/>
+            <column name="name" value="La Table Ronde"/>
+            <column name="address" value="7 Chemin du Lac"/>
+        </insert>
+        <insert tableName="restaurants">
+            <column name="code" valueNumeric="1008"/>
+            <column name="name" value="Burger House"/>
+            <column name="address" value="88 Route de Lyon"/>
+        </insert>
+        <insert tableName="restaurants">
+            <column name="code" valueNumeric="1009"/>
+            <column name="name" value="Le Petit Chef"/>
+            <column name="address" value="5 Impasse des Lilas"/>
+        </insert>
+        <insert tableName="restaurants">
+            <column name="code" valueNumeric="1010"/>
+            <column name="name" value="Taco Fiesta"/>
+            <column name="address" value="99 Avenue du Sud"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="11" author="Ilyass_bou">
+        <!-- 10 tables -->
+        <insert tableName="tables">
+            <column name="code" valueNumeric="2001"/>
+            <column name="name" value="Table 1"/>
+            <column name="seats" valueNumeric="4"/>
+            <column name="available" valueBoolean="true"/>
+            <column name="restaurant_id" valueNumeric="1"/>
+        </insert>
+        <insert tableName="tables">
+            <column name="code" valueNumeric="2002"/>
+            <column name="name" value="Table 2"/>
+            <column name="seats" valueNumeric="2"/>
+            <column name="available" valueBoolean="false"/>
+            <column name="restaurant_id" valueNumeric="2"/>
+        </insert>
+        <insert tableName="tables">
+            <column name="code" valueNumeric="2003"/>
+            <column name="name" value="Table 3"/>
+            <column name="seats" valueNumeric="6"/>
+            <column name="available" valueBoolean="true"/>
+            <column name="restaurant_id" valueNumeric="3"/>
+        </insert>
+        <insert tableName="tables">
+            <column name="code" valueNumeric="2004"/>
+            <column name="name" value="Table 4"/>
+            <column name="seats" valueNumeric="4"/>
+            <column name="available" valueBoolean="true"/>
+            <column name="restaurant_id" valueNumeric="4"/>
+        </insert>
+        <insert tableName="tables">
+            <column name="code" valueNumeric="2005"/>
+            <column name="name" value="Table 5"/>
+            <column name="seats" valueNumeric="8"/>
+            <column name="available" valueBoolean="false"/>
+            <column name="restaurant_id" valueNumeric="5"/>
+        </insert>
+        <insert tableName="tables">
+            <column name="code" valueNumeric="2006"/>
+            <column name="name" value="Table 6"/>
+            <column name="seats" valueNumeric="2"/>
+            <column name="available" valueBoolean="true"/>
+            <column name="restaurant_id" valueNumeric="6"/>
+        </insert>
+        <insert tableName="tables">
+            <column name="code" valueNumeric="2007"/>
+            <column name="name" value="Table 7"/>
+            <column name="seats" valueNumeric="4"/>
+            <column name="available" valueBoolean="false"/>
+            <column name="restaurant_id" valueNumeric="7"/>
+        </insert>
+        <insert tableName="tables">
+            <column name="code" valueNumeric="2008"/>
+            <column name="name" value="Table 8"/>
+            <column name="seats" valueNumeric="6"/>
+            <column name="available" valueBoolean="true"/>
+            <column name="restaurant_id" valueNumeric="8"/>
+        </insert>
+        <insert tableName="tables">
+            <column name="code" valueNumeric="2009"/>
+            <column name="name" value="Table 9"/>
+            <column name="seats" valueNumeric="2"/>
+            <column name="available" valueBoolean="true"/>
+            <column name="restaurant_id" valueNumeric="9"/>
+        </insert>
+        <insert tableName="tables">
+            <column name="code" valueNumeric="2010"/>
+            <column name="name" value="Table 10"/>
+            <column name="seats" valueNumeric="4"/>
+            <column name="available" valueBoolean="false"/>
+            <column name="restaurant_id" valueNumeric="10"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
